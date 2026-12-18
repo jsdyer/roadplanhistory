@@ -15,6 +15,7 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
+        shutil.copyfile(ROOT / "plans.json", self.root / "plans.json")
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -89,6 +90,7 @@ class BuildTests(unittest.TestCase):
             build(self.root)
 
     def test_navigation_on_nested_pages_is_independent_of_counting(self):
+        self.edit(id="example", url="/example/", source="https://github.com/another-owner/example")
         folder = self.root / "web" / "records"
         folder.mkdir()
         for name, markup in {

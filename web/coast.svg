@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 210">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#246799"/><stop offset="1" stop-color="#a1e8de"/></linearGradient>
+  <path id="fir" d="M0 0h11L4-10h5L3-20h3L0-34l-6 14h3l-6 10h5l-7 10z" fill="#0d2943"/>
+ </defs>
+ <clipPath id="round"><path d="M20 210A218 203 0 0 1 456 210Z"/></clipPath>
+ <g clip-path="url(#round)">
+ <path d="M0 0h500v210H0Z" fill="url(#sky)"/>
+ <circle cx="269" cy="93" r="52" fill="#ffbe42"/>
+ <path fill="#cbf8f1" d="M145 76q8-6 21-5 14-12 36 0 15 0 26 5zm151-20q8-6 20-5 10-10 23 0 9-1 18 5z"/>
+ <path fill="#286488" d="m46 144 47-22 80-30 26 3 43 20 56 7 40-25 47 10 19 24v75H42Z"/>
+ <path fill="#388aad" d="m6 145 62-23 66-6 58 14 48-10 77-10 63 26 42 46v28H5Z"/>
+ <path fill="#60c7c0" d="M43 210v-79h389v79z"/>
+ <path stroke="#d4fff5" stroke-width="2" d="M128 142h69m8 0h32m-99 6h40m68-11h49m-5 8h52"/>
+ <path fill="#184457" d="m0 168 68-23 42-4 51 23 198-26 48-26 61 22 32 31v45H0Z"/>
+ <g><use href="#fir" transform="translate(77 154) scale(1.5)"/><use href="#fir" transform="translate(54 161) scale(2.6)"/><use href="#fir" transform="translate(99 157) scale(1.1)"/><use href="#fir" transform="translate(393 146) scale(1.5)"/><use href="#fir" transform="translate(437 170) scale(3.2)"/><use href="#fir" transform="translate(465 177) scale(2)"/><use href="#fir" transform="translate(408 161) scale(1.9)"/></g>
+ <path fill="#0d2943" d="m0 151 121 2 95 23 81-8 108-31 95 31v42H0Z"/>
+ </g>
+ <path fill="#e7f1e6" d="M30 210Q67 172 274 159T265 134q226 18 61 33T204 210Z"/>
+ <path fill="#35506a" d="M42 210q33-31 230-49t-10-27q223 18 61 31t-130 45Z"/>
+ <path fill="none" stroke="#ffbe42" stroke-width="3" stroke-dasharray="18 10" d="M119 210q3-27 176-48t-32-28"/>
+ <path stroke="#e4eadf" stroke-width="4" d="M132 169v-42m34 39v-39m200 60v-18m46 33v-25"/>
+ <rect x="107" y="106" width="84" height="35" rx="4" stroke="#fff" stroke-width="2.5" fill="#08736f"/>
+ <path d="M117 123h59m-9-9 10 9-10 9" stroke-width="4" stroke="white" fill="none"/>
+</svg>

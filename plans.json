@@ -1,0 +1,411 @@
+{
+  "start": "argyle",
+  "shortcuts": [
+    "argyle",
+    "exits-6-8",
+    "aerotech",
+    "seal-island"
+  ],
+  "projects": {
+    "argyle": {
+      "route": "Highway 103",
+      "name": "Argyle interchange · Exits 32 and 32A",
+      "county": "Yarmouth",
+      "note": "The 2025–26 plan listed Argyle in its first year. In the next edition, the first listing shifts to 2028–29."
+    },
+    "aerotech": {
+      "route": "Highway 102",
+      "name": "Aerotech Connector",
+      "county": "Halifax",
+      "note": "Notice how the province distinguishes a completed section from a completed project."
+    },
+    "exits-6-8": {
+      "route": "Highway 103",
+      "name": "Twinning · Exit 6 to Exit 8",
+      "county": "Lunenburg",
+      "note": "The 2023–24 and 2024–25 plans list two shorter stretches separately. Use their individual records to compare the scope.",
+      "related": [
+        "exits-6-7",
+        "exits-7-8"
+      ]
+    },
+    "exits-6-7": {
+      "route": "Highway 103",
+      "name": "Twinning · Exit 6 to Exit 7",
+      "county": "Lunenburg",
+      "note": "Later plans use a combined Exit 6 to Exit 8 description. The original section ends here as a separate listing.",
+      "related": [
+        "exits-6-8",
+        "exits-7-8"
+      ]
+    },
+    "exits-7-8": {
+      "route": "Highway 103",
+      "name": "Twinning · Exit 7 to Exit 8",
+      "county": "Lunenburg",
+      "note": "Later plans use a combined Exit 6 to Exit 8 description. The original section ends here as a separate listing.",
+      "related": [
+        "exits-6-8",
+        "exits-6-7"
+      ]
+    },
+    "bridgewater": {
+      "route": "Highway 103",
+      "name": "Bridgewater interchange · Exits 12 and 13",
+      "county": "Lunenburg"
+    },
+    "hubbards": {
+      "route": "Highway 103",
+      "name": "Ingramport to Hubbards twinning",
+      "county": "Halifax",
+      "note": "The 2024–25 plan’s first table says “Highway 10” for this segment. The endpoints, county and status table identify the Highway 103 corridor."
+    },
+    "passing-9": {
+      "route": "Highway 103",
+      "name": "Passing lanes · Exits 9 and 10",
+      "county": "Lunenburg"
+    },
+    "cambridge": {
+      "route": "Highway 101",
+      "name": "Cambridge interchange and connector",
+      "county": "Kings"
+    },
+    "falmouth": {
+      "route": "Highway 101",
+      "name": "Three Mile Plains to Falmouth",
+      "county": "Hants",
+      "note": "This corridor groups the twinning and dyke work. The plans change focus from twinning to aboiteau and dyke upgrades. Compare the original scopes before counting years."
+    },
+    "lantz": {
+      "route": "Highway 102",
+      "name": "Lantz interchange and connector",
+      "county": "Hants"
+    },
+    "capacity": {
+      "route": "Highway 102",
+      "name": "Capacity upgrades",
+      "county": "Halifax",
+      "note": "The 2025–26 expansion listing covers pre-engineering. It is shown separately because these entries do not give precise limits.",
+      "related": [
+        "expansion"
+      ]
+    },
+    "expansion": {
+      "route": "Highway 102",
+      "name": "Expansion upgrades · pre-engineering",
+      "county": "Halifax",
+      "note": "The later capacity upgrades may overlap with this work. Their entries do not specify matching endpoints.",
+      "related": [
+        "capacity"
+      ]
+    },
+    "hammonds": {
+      "route": "Highway 101",
+      "name": "Hammonds Plains Road connector · Exit 2",
+      "county": "Halifax",
+      "note": "The 2025–26 entry specifies pre-engineering. Later entries refer to the connector more generally."
+    },
+    "sutherlands": {
+      "route": "Highway 104",
+      "name": "Sutherlands River to Antigonish twinning",
+      "county": "Pictou"
+    },
+    "taylors": {
+      "route": "Highway 104",
+      "name": "Taylors Road to Paqtnkek twinning",
+      "county": "Antigonish"
+    },
+    "aulds": {
+      "route": "Highway 104 / Route 344",
+      "name": "Aulds Cove intersection realignment",
+      "county": "Antigonish"
+    },
+    "rotary": {
+      "route": "Highway 105 / 104",
+      "name": "Port Hastings rotary upgrades",
+      "county": "Inverness"
+    },
+    "tobin": {
+      "route": "Highway 105",
+      "name": "Tobin Road turning lane",
+      "county": "Cape Breton"
+    },
+    "seal-island": {
+      "route": "Highway 105",
+      "name": "Great Bras d’Or Crossing · Seal Island Bridge",
+      "county": "Victoria"
+    },
+    "sackville": {
+      "route": "Highway 107",
+      "name": "Sackville–Bedford–Burnside Connector",
+      "county": "Halifax"
+    },
+    "wildlife": {
+      "route": "Highway 107",
+      "name": "Wildlife mitigation · Exits 17 and 18",
+      "county": "Halifax",
+      "note": "The descriptions include fencing, a tunnel and other wildlife mitigation. A completed item in one year can be followed by another phase."
+    },
+    "passing-18": {
+      "route": "Highway 107",
+      "name": "Passing lanes · Exits 18 and 19",
+      "county": "Halifax"
+    },
+    "porter": {
+      "route": "Highway 107",
+      "name": "William Porter Connector · Exit 20",
+      "county": "Halifax"
+    },
+    "ramps": {
+      "route": "Highway 107",
+      "name": "Ramp improvements · Exit 21",
+      "county": "Halifax"
+    },
+    "lake-loon": {
+      "route": "Highway 107",
+      "name": "Burnside to Lake Loon twinning",
+      "county": "Halifax"
+    },
+    "lighting": {
+      "route": "Highway 111 / 118",
+      "name": "Victoria Road to Pleasant Street lighting",
+      "county": "Halifax"
+    },
+    "trunk-4": {
+      "route": "Trunk 4",
+      "name": "Active transportation corridor in Antigonish",
+      "county": "Antigonish"
+    },
+    "cabot": {
+      "route": "Trunk 30",
+      "name": "Cabot Trail upgrades",
+      "county": "Victoria"
+    },
+    "upper-middle": {
+      "route": "Trunk 30",
+      "name": "Cabot Trail · Upper Middle River",
+      "county": "Victoria"
+    },
+    "tancook": {
+      "route": "Ferry",
+      "name": "Tancook ferry infrastructure",
+      "county": "Lunenburg"
+    }
+  },
+  "patterns": {
+    "argyle": "103: Argyle",
+    "aerotech": "102: Aerotech",
+    "exits-6-8": "103.*Exit 6 to Exit 8",
+    "exits-6-7": "103.*Exit 6 to Exit 7",
+    "exits-7-8": "103.*Exit 7 to 8",
+    "bridgewater": "103: Bridgewater",
+    "hubbards": "Ingramport",
+    "passing-9": "103: Passing",
+    "cambridge": "101: Cambridge",
+    "falmouth": "101: Three Mile",
+    "lantz": "102: Lantz",
+    "capacity": "102:? capacity",
+    "expansion": "102: expansion",
+    "hammonds": "Hammonds Plains",
+    "sutherlands": "104.*Sutherlands",
+    "taylors": "104.*Taylors",
+    "aulds": "Aulds Cove",
+    "rotary": "Port Hastings",
+    "tobin": "Tobin Road",
+    "seal-island": "Seal Island Bridge",
+    "sackville": "Sackville-Bedford",
+    "wildlife": "107: Exit 17",
+    "passing-18": "107: Exit 18",
+    "porter": "107: Exit 20",
+    "ramps": "107: Exit 21",
+    "lake-loon": "107.*Burnside to L",
+    "lighting": "111/118",
+    "trunk-4": "Trunk 4:",
+    "cabot": "Trunk 30: Cabot Trail upgrading",
+    "upper-middle": "Upper Middle River",
+    "tancook": "Tancook Ferry"
+  },
+  "sources": [
+    {
+      "edition": 2022,
+      "file": "5-year-Highway-Capital-Plan-2022-2023.pdf",
+      "url": "https://novascotia.ca/tran/highways/5yearplan/5-year-Highway-Capital-Plan-2022-2023.pdf",
+      "sha256": "e13eef7c5a747d68fcaef224c5a3e5def2e93e805bec2f84ca78b4d68cca1699",
+      "retrieved": "2026-12-18",
+      "pages": {
+        "10": [
+          2022,
+          10
+        ],
+        "16": [
+          2023,
+          6
+        ],
+        "18": [
+          2024,
+          2
+        ],
+        "22": [
+          2021,
+          11
+        ]
+      }
+    },
+    {
+      "edition": 2023,
+      "file": "highway-plan-2023-24.pdf",
+      "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2023-24.pdf",
+      "sha256": "7d7c13b31bbf6313fd272c89878c2e4b229bc8a2a89a450f7b9093557adc5063",
+      "retrieved": "2026-12-18",
+      "pages": {
+        "12": [
+          2023,
+          14
+        ],
+        "18": [
+          2024,
+          6
+        ],
+        "20": [
+          2025,
+          7
+        ],
+        "22": [
+          2026,
+          5
+        ],
+        "23": [
+          2027,
+          4
+        ],
+        "24": [
+          2022,
+          10
+        ]
+      }
+    },
+    {
+      "edition": 2024,
+      "file": "highway-plan-2024-25.pdf",
+      "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2024-25.pdf",
+      "sha256": "0e7985970aed28cea5823490b28b1ec1384910472bd99d397e790daff9d2dcd2",
+      "retrieved": "2026-12-18",
+      "pages": {
+        "12": [
+          2024,
+          17
+        ],
+        "19": [
+          2025,
+          10
+        ],
+        "21": [
+          2026,
+          8
+        ],
+        "23": [
+          2027,
+          5
+        ],
+        "24": [
+          2028,
+          4
+        ],
+        "25": [
+          2023,
+          14
+        ]
+      }
+    },
+    {
+      "edition": 2025,
+      "file": "highway-plan-2025-26.pdf",
+      "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2025-26.pdf",
+      "sha256": "6e1d09a14fadbd6a738a6bd32b3a9b32aa600ed34e19672d6c53216473cd97ad",
+      "retrieved": "2026-12-18",
+      "pages": {
+        "7": [
+          2025,
+          10
+        ],
+        "8": [
+          2025,
+          6
+        ],
+        "24": [
+          2026,
+          3
+        ],
+        "25": [
+          2026,
+          8
+        ],
+        "28": [
+          2027,
+          5
+        ],
+        "29": [
+          2027,
+          4
+        ],
+        "31": [
+          2028,
+          7
+        ],
+        "33": [
+          2029,
+          3
+        ],
+        "34": [
+          2024,
+          3
+        ],
+        "35": [
+          2024,
+          10
+        ],
+        "36": [
+          2024,
+          4
+        ]
+      }
+    },
+    {
+      "edition": 2026,
+      "file": "highway-plan-2026-27.pdf",
+      "url": "https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf",
+      "sha256": "b1cef63312b372798230aab8dc5b69a93d3485cbed98862d119d136ef5b0c06d",
+      "retrieved": "2026-12-18",
+      "pages": {
+        "7": [
+          2026,
+          10
+        ],
+        "21": [
+          2027,
+          10
+        ],
+        "24": [
+          2028,
+          10
+        ],
+        "27": [
+          2029,
+          8
+        ],
+        "30": [
+          2030,
+          6
+        ],
+        "33": [
+          2025,
+          8
+        ],
+        "34": [
+          2025,
+          8
+        ]
+      }
+    }
+  ]
+}

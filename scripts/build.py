@@ -72,7 +72,7 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, datasets=()):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,11 +93,14 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, datasets=datasets)
 
 
 def build(root=ROOT):
     tool = metadata(root)
+    if tool["id"] == "roadplanhistory":
+        from validate import check
+        check(root)
     output = root / "dist"
     if output.is_symlink():
         raise ValueError("dist must not be a symlink")
@@ -109,13 +112,32 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        datasets = []
+        if tool["id"] == "roadplanhistory":
+            data = json.loads((web / "plans.json").read_text())
+            datasets.append({
+                "@type": "Dataset", "@id": "https://coolcode.ca/roadplanhistory/#sources",
+                "name": "Nova Scotia major highway project plans and reported statuses",
+                "description": tool["data_info"]["detail"],
+                "creator": {"@type": "Organization", "name": "CoolCode"},
+                "isBasedOn": [item["url"] for item in data["sources"]],
+                "url": "https://coolcode.ca/roadplanhistory/#sources",
+                "isAccessibleForFree": True,
+                "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                                 "contentUrl": "https://coolcode.ca/roadplanhistory/plans.json"},
+            })
+            links = []
+            for s in sorted(data["sources"], key=lambda item: -item["edition"]):
+                year = s["edition"]
+                links.append(f'<a href="{escape(s["url"])}">{year}–{str(year+1)[-2:]} PDF ↗</a>')
+            page = page.replace("<!-- plan-library -->", "".join(links))
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        index.write_text(render_page(page, tool, "./", datasets), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

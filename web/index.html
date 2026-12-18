@@ -1,40 +1,98 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Compare Nova Scotia highway construction plans by project · CoolCode</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
+<a class="skip" href="#find">Skip to search</a>
+<header>
+  <nav class="wrap" aria-label="Tool navigation">
+    <a href="https://coolcode.ca/">← CoolCode.ca</a>
+    <a href="#sources">Plan library</a>
+    <a href="{{SOURCE_URL}}">Source code ↗</a>
+  </nav>
+  <div class="hero wrap">
+    <div class="kicker">Nova Scotia · Major construction</div>
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
     {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="loading" role="status">Opening the highway plans…</p>
+  <div id="work" hidden>
+    <section class="finder" id="find" aria-labelledby="find-title">
+      <div class="pair"><h2 id="find-title">Find a project</h2><button type="button" id="reset" class="link">Reset</button></div>
+      <label for="search">Route, exit or community</label>
+      <input id="search" type="search" placeholder="Try Highway 103" autocomplete="off" maxlength="100">
+      <div class="fields">
+        <label>County<select id="county"><option value="">All counties</option></select></label>
+        <label>Reported at least once<select id="status"><option value="">Any status</option></select></label>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+      <div class="pair"><p id="count" role="status"></p><a href="#panel">View details ↓</a></div>
+      <div id="matches"></div>
+      <p class="fine">Major construction only. Local roads, gravel and repaving appear in the <a href="#sources">full plans</a>.</p>
     </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+    <section id="panel" aria-labelledby="project-title" tabindex="-1">
+      <div class="pair">
+        <div class="road" id="route"></div>
+        <a id="permalink">Project link</a>
+      </div>
+      <h2 id="project-title"></h2>
+      <div id="highlight"></div>
+      <p id="context"></p>
+      <div id="related"></div>
+      <div class="matrix">
+        <h3>Which years were in the plan?</h3>
+        <p>Each row is one edition. Select a road marker to open its provincial PDF page.</p>
+        <div class="key"><span>● Listed</span><span>– No listing</span><span>Outside plan</span></div>
+        <div class="frame"><table id="calendar" aria-label="Planned listings by fiscal year"></table></div>
+        <p class="fine">A fiscal year is labelled by the year it starts. A listing can cover one phase of a multi-year project.</p>
+      </div>
+      <section class="change" aria-labelledby="compare-title">
+        <h3 id="compare-title">What changed between plans?</h3>
+        <div class="pair pick">
+          <label>Earlier edition<select id="earlier"></select></label><span aria-hidden="true">→</span>
+          <label>Later edition<select id="later"></select></label>
+        </div>
+        <div id="difference" role="status"></div>
+        <p class="fine">Only years in both plans can be compared. A missing listing alone cannot establish a delay or cancellation.</p>
+      </section>
+      <section id="reports" aria-labelledby="report-title">
+        <h3 id="report-title">What did the province report?</h3>
+        <p>These are the status labels for the previous fiscal year in each edition. “Section Completed” refers to part of the work.</p>
+        <div id="status-history"></div>
+      </section>
+      <div class="actions">
+        <button id="save" type="button">Save project CSV</button>
+        <button id="print" type="button">Print report</button>
+        <a href="#find">Find another ↑</a>
+      </div>
+    </section>
+  </div>
+  <section id="examples" hidden><h2>Other routes to explore</h2><div id="shortcuts"></div></section>
+  <!-- common-use-links -->
+  <section id="sources">
+    <h2>Plan library</h2>
+    <p>In the 2025–26 plan, Highway 103’s Argyle interchange appears under major construction on <a href="https://novascotia.ca/tran/highways/5yearplan/highway-plan-2025-26.pdf#page=7">PDF page 7</a>. The following plan reports “Moved Out” for that year on <a href="https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf#page=33">PDF page 33</a> and lists it for 2028–29 on <a href="https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf#page=24">PDF page 24</a>.</p>
+    <p id="coverage" data-coolcode-data-date></p>
+    <div id="library"><!-- plan-library --></div>
+    <noscript>Enable JavaScript to explore the individual histories. The provincial PDF links work without scripts.</noscript>
+    <details><summary>How to check a match</summary>
+      <p>Find the major construction table on the linked PDF page. Match the route, location, work and county. Page numbers here count from the cover. The CSV also gives the row number among the indexed expansion entries on that page.</p>
+      <p>These are editorial groupings. We matched locations and descriptions by hand and kept different segments separate. Names are shortened. The index covers the 100 and 101 Series Expansion &amp; Other Major Road Upgrades rows, including some trunk road and ferry projects. It excludes routine resurfacing, other construction tables and narrative mentions.</p>
+      <p>Each edition looks ahead five fiscal years and reports on the previous one. Repeated entries can refer to phases. The last listed year is not a promised completion date. Use <a href="https://511.novascotia.ca/">Nova Scotia 511</a> for current conditions.</p>
+    </details>
+    <p class="fine">Source data © Province of Nova Scotia, Department of Public Works. <a href="https://novascotia.ca/tran/highways/hwyconstruction.asp">Provincial highway plans ↗</a>. Independent comparison by CoolCode. Search terms and selections stay in the browser. A project link includes only the project key.</p>
+  </section>
+</main>
+<footer class="wrap"><a href="https://coolcode.ca/streetworkdiary/">Halifax street requests</a> <a href="https://coolcode.ca/roadpulse/">Road Pulse</a> {{ISSUE_LINK}} <span>By Jeffrey Dyer</span></footer>
 </body>
 </html>

@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "roadplanhistory",
+  "title": "Road Plan History",
+  "description": "Trace major Nova Scotia road projects across five highway plans and check what the province reported the following year.",
+  "category": "places",
+  "tags": [
+    "Nova Scotia",
+    "highway plans",
+    "public works",
+    "twinning",
+    "construction",
+    "Argyle",
+    "Highway 103",
+    "interchanges",
+    "history",
+    "infrastructure"
+  ],
+  "icon": "route",
+  "url": "/roadplanhistory/",
+  "source": "https://github.com/jsdyer/roadplanhistory",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Nova Scotia’s 2022–23 to 2026–27 highway plans, with major project listings and the previous year’s reported status."
   }
 }
