@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Try Highway 103 at Argyle. The 2025–26 plan lists the interchange in its first year. The 2026–27 edition reports “Moved Out” for that year and lists the interchange for 2028–29 through 2030–31. Open a marker to check the original PDF page. Compare only the fiscal years the two editions share. A repeated listing may represent another phase, and the final listing gives no promised completion date.
+Open the Tancook ferry timeline and check rows 2 and 8 of PDF page 35 in the 2027–28 plan. The same project has two status labels. A separate provincial notice explains the steps before the car ferry could enter service.
 <!-- /coolcode:guide -->
 
 ## Use the archive
@@ -17,13 +18,19 @@ Search by route, community or exit, then filter by county or a status the provin
 
 The project link stores only a project key in the address fragment. It opens the latest comparison. Downloads include every listed year and status for that project, the PDF page and an expansion-row number counted from the top of the indexed entries on that page. The printable report includes page numbers in the matrix. The initial archive and aggregate CoolCode visit counter load from the site. Search, filtering, comparison and CSV generation run in this tab without storing user input. Following an external link takes you to the publisher.
 
+## Four project timelines
+
+The [Argyle interchange](https://coolcode.ca/roadplanhistory/projects/highway-103-argyle-interchange/), [Burnside Connector](https://coolcode.ca/roadplanhistory/projects/highway-107-burnside-connector/), [Tancook ferry infrastructure](https://coolcode.ca/roadplanhistory/projects/tancook-ferry-infrastructure/) and [Three Mile Plains to Falmouth](https://coolcode.ca/roadplanhistory/projects/highway-101-three-mile-plains-falmouth/) guides work without JavaScript. Each links to the matching comparison in the interactive archive.
+
+The guides compare major construction tables from 2023–24 to 2026–27 and the separately checked [2027–28 plan](https://novascotia.ca/tran/highways/5yearplan/highway-plan-2027-28.pdf), retrieved December 21, 2026. The new plan reports two different statuses for the same Tancook project and year. The guides preserve both page-local rows. The five-edition explorer and its CSVs retain their earlier coverage. The 2022–23 provincial PDF returned 404 on December 21. Its recorded URL remains in the CSV for provenance. The explorer identifies the archived references and links to the Legislative Library citation.
+
 ## Scope and sources
 
 [Department of Public Works, Province of Nova Scotia](https://novascotia.ca/tran/highways/hwyconstruction.asp). Source documents © Province of Nova Scotia. Retrieved 18 December 2026. This is a fixed historical series. For current traffic conditions, use [Nova Scotia 511](https://511.novascotia.ca/).
 
 | Five-Year Highway Improvement Plan | Planned rows | Prior-year status rows |
 | --- | ---: | ---: |
-| [2022–23](https://novascotia.ca/tran/highways/5yearplan/5-year-Highway-Capital-Plan-2022-2023.pdf) | 18 | 11 |
+| [2022–23 catalogue citation](https://nslegislature.ca/sites/default/files/pdfs/checklists/2022-1.pdf#page=5) | 18 | 11 |
 | [2023–24](https://novascotia.ca/tran/highways/5yearplan/highway-plan-2023-24.pdf) | 36 | 10 |
 | [2024–25](https://novascotia.ca/tran/highways/5yearplan/highway-plan-2024-25.pdf) | 44 | 14 |
 | [2025–26](https://novascotia.ca/tran/highways/5yearplan/highway-plan-2025-26.pdf) | 46 | 17 |
@@ -45,6 +52,10 @@ python3 -m venv .venv
 .venv/bin/python scripts/extract.py /tmp/road-plan-pdfs
 .venv/bin/python scripts/extract.py /tmp/road-plan-pdfs --check
 ```
+
+Use a saved copy of the original 2022–23 PDF for the complete archive import. To verify the guides separately, run `.venv/bin/python scripts/check_guides.py /tmp/road-plan-pdfs`. The checker verifies the four available historical plans and the additional 2027–28 PDF against pinned SHA-256 hashes and checks the entries, counties and statuses. It leaves the explorer data untouched.
+
+Update the reviewed readings under `GUIDES` and the separately transcribed entries under `SUPPLEMENT` in `scripts/project_guides.py`. Use the project keys in `plans.json`. For a new edition, review the page map, file hash and project matches in `scripts/check_guides.py` before changing any dates or interpretations. Retain earlier evidence and distinguish reported status from forward work. Rebuild, verify each guide in the browser and register any new route in the hub’s public use cases after deployment.
 
 The browser loads `web/plans.json`. Each row stores project key, edition, fiscal year, PDF page, page-local expansion row and reported status. A blank status identifies a forward plan. The archive retrieval date is the oldest included download date. Review the diff and update the coverage table, test expectations, catalogue and first-visit text if the scope changes.
 

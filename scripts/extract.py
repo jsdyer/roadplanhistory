@@ -21,7 +21,7 @@ def project_key(text, patterns):
     return keys[0]
 
 
-def page_rows(page, year, reported):
+def page_rows(page, year, reported, statuses=STATUS):
     """Extract using type-column anchors, horizontal rules and column positions.
 
     In 2025 columns align on the last line of the project name. In the other
@@ -42,7 +42,7 @@ def page_rows(page, year, reported):
         names = [t for a,t in row if a<90]
         counties = [t for a,b,t in lines if x-95<a<x-5 and abs(b-y)<1.8 and t[0].isalpha()]
         status = ' '.join(t for a,t in row if a>x+95) if reported else ''
-        if not names or len(counties)!=1 or (reported and status not in STATUS):
+        if not names or len(counties)!=1 or (reported and status not in statuses):
             raise ValueError(f"Unexpected row on PDF page {page.number+1} at {y}: {row}")
         yield ' '.join(names), counties[0], status
 

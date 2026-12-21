@@ -115,6 +115,8 @@ def build(root=ROOT):
         datasets = []
         if tool["id"] == "roadplanhistory":
             data = json.loads((web / "plans.json").read_text())
+            from project_guides import generate
+            page = generate(stage, page, data)
             datasets.append({
                 "@type": "Dataset", "@id": "https://coolcode.ca/roadplanhistory/#sources",
                 "name": "Nova Scotia major highway project plans and reported statuses",
@@ -129,6 +131,9 @@ def build(root=ROOT):
             links = []
             for s in sorted(data["sources"], key=lambda item: -item["edition"]):
                 year = s["edition"]
+                if year == 2022:
+                    links.append('<a href="#archive-2022">2022–23 archive</a>')
+                    continue
                 links.append(f'<a href="{escape(s["url"])}">{year}–{str(year+1)[-2:]} PDF ↗</a>')
             page = page.replace("<!-- plan-library -->", "".join(links))
         common = read_common_pages(root)

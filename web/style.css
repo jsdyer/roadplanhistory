@@ -180,3 +180,11 @@ footer span{margin-left:auto}
   .pick>span{padding-top:.7rem}
   select{appearance:none;display:inline;width:auto;margin-left:.5rem;font-size:1rem;height:auto;padding:.1rem;border:0}
 }
+
+#project-guides{margin-top:1.45rem}
+#project-guides p{color:var(--dim);margin:.5rem 0}
+#project-guides>div{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
+#project-guides a{color:white;background:var(--ink);border-radius:8px;border-left:5px solid var(--gold);padding:1rem;font-size:.95rem}
+#project-guides a:hover{background:var(--cool)}
+#archive-2022:target{outline:2px solid var(--cool);outline-offset:4px}
+@media print{#project-guides{display:none}}

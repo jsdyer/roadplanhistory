@@ -14,6 +14,11 @@ function link(href,label) {
 function sourceLink(r,label) {
   const a=link(r.url,label);
   a.title=fiscal(r.edition)+' edition · PDF page '+r.page+' · expansion row '+r.ordinal;
+  if (r.edition===2022) {
+    a.href='#archive-2022';
+    a.title+=' · archive reference';
+    return a;
+  }
   a.target='_blank';
   a.rel='noreferrer';
   return a;
@@ -72,7 +77,7 @@ function calendar(project,editions) {
       if (row) {
         const a=sourceLink(row,'●');
         a.dataset.page='p. '+row.page;
-        a.setAttribute('aria-label',fiscal(y)+' listed in '+a.title+' (opens PDF in a new tab)');
+        a.setAttribute('aria-label',fiscal(y)+' listed in '+a.title+(row.edition===2022?'':' (opens PDF in a new tab)'));
         td.append(a);
       } else {
         const inside=yearsFrom(ed).includes(y);
@@ -92,7 +97,7 @@ function reports(project) {
   for (const report of project.reports) {
     const line=elem('div');
     line.append(elem('span',fiscal(report.year)),elem('strong',report.status),
-      sourceLink(report,fiscal(report.edition)+' PDF · p. '+report.page+' ↗'));
+      sourceLink(report,fiscal(report.edition)+(report.edition===2022?' archive · p. ':' PDF · p. ')+report.page+' ↗'));
     section.append(line);
   }
   if (!project.reports.length) section.append(elem('p','No status entry in these editions. The reports only cover previous fiscal years.'));
@@ -144,6 +149,8 @@ function run(data) {
     $('context').textContent=project.note||'';
     $('context').hidden=!project.note;
     $('related').replaceChildren(...(project.related||[]).map(key=>projectLink(byKey.get(key))));
+    const guide=document.querySelector('#project-guides a[data-guide="'+project.key+'"]');
+    if (guide) $('related').append(link(guide.href,'Read the timeline through the 2027–28 plan'));
     if (project.key==='argyle' || project.key==='seal-island') {
       const seal=project.key==='seal-island';
       $('related').append(link('https://coolcode.ca/highwayframe/#area=ns&q='+(seal?'Seal+Island':'103'),
@@ -213,7 +220,7 @@ function run(data) {
   $('library').replaceChildren();
   for (const s of [...data.sources].sort((a,b)=>b.edition-a.edition)) {
     const rows=data.rows.filter(r=>r[1]===s.edition),reports=rows.filter(r=>r[5]).length;
-    const a=link(s.url,fiscal(s.edition)+' PDF ↗');
+    const a=s.edition===2022?link('#archive-2022','2022–23 archive'):link(s.url,fiscal(s.edition)+' PDF ↗');
     a.append(elem('small',(rows.length-reports)+' listings · '+reports+' statuses'));
     $('library').append(a);
   }

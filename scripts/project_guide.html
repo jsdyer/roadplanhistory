@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title · Nova Scotia</title>
+  <meta name="description" content="$answer">
+  <link rel="canonical" href="https://coolcode.ca/roadplanhistory/projects/$slug/">
+  <meta property="og:title" content="$title · Nova Scotia">
+  <meta property="og:description" content="$answer">
+  <meta property="og:url" content="https://coolcode.ca/roadplanhistory/projects/$slug/">
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body data-tool-id="roadplanhistory">
+<a class="skip" href="#evidence">Skip to plan entries</a>
+<header>
+  <nav class="wrap" aria-label="Site navigation">
+    <a href="https://coolcode.ca/">CoolCode.ca</a>
+    <a href="../../">Road Plan History</a>
+    <a href="#evidence">Timeline</a>
+  </nav>
+  <div class="wrap hero">
+    <div class="kicker">$county County · Nova Scotia</div>
+    <h1>$title</h1>
+    <p class="intro">$answer</p>
+    <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="project">
+    <section class="interpretation">
+      <h2>$question</h2>
+      <p>$evidence</p>
+      <p>$context</p>
+      <a class="open" href="../../#project=$key">Compare earlier plans and save CSV</a>
+      <p class="fine">The interactive archive covers 2022–23 to 2026–27. This guide checks the next edition separately.</p>
+    </section>
+    <section id="evidence">
+      <h2>Follow the project through the plans</h2>
+      <p>Choose a fiscal year to open the provincial PDF. The status looks back one year. A construction listing can cover just one phase.</p>
+      <ol>$timeline</ol>
+    </section>
+  </div>
+  <section id="sources">
+    <h2>How to check these entries</h2>
+    <p>Use the PDF page counted from the cover and count only the 100 and 101 Series Expansion rows from the top of that page. Match the location and county. The dark links preserve the reported status wording.</p>
+    <p>We checked the 2023–24 through 2026–27 editions from the <a href="../../plans.json">archive retrieved $archive_date</a> and reviewed the
+    <a href="https://news.novascotia.ca/en/2026/12/18/five-year-highway-improvement-plan-released">2027–28 edition</a> on December 21, 2026.
+    Only matching entries in the major construction tables appear above. A missing entry cannot establish cancellation. The final year listed gives no guaranteed finish date.</p>
+    <p class="fine">Plan data © Province of Nova Scotia, <a href="https://novascotia.ca/tran/highways/hwyconstruction.asp">Department of Public Works</a>. For current conditions see <a href="https://511.novascotia.ca/">Nova Scotia 511</a>.</p>
+  </section>
+  <nav class="more" aria-label="Other project histories">$others</nav>
+</main>
+<footer class="wrap"><a href="../../">Open Road Plan History</a><a href="https://coolcode.ca/report/?tool=roadplanhistory" referrerpolicy="no-referrer">Report an issue</a><span>By Jeffrey Dyer</span></footer>
+</body>
+</html>
